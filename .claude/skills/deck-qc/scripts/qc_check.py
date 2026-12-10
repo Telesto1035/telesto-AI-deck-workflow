@@ -684,7 +684,9 @@ def check_grey_text(d: Deck):
     for sno in range(1, len(d.slides) + 1):
         counts: dict[str, int] = {}
         for si in d.shapes_by_slide.get(sno, []):
-            if not d.is_text_shape(si):
+            # footnote homes are outside this check's scope, and their grey recurs on nearly every page:
+            # counting them would make that grey "palette" and hide the same grey in body text
+            if not d.is_text_shape(si) or d.is_footnote_home(si):
                 continue
             for r in d.runs_of(si):
                 val = run_colour(r) if visible(r.text) else ""
@@ -2108,13 +2110,17 @@ def check_template_contract(path: Path, rules: dict) -> tuple[Deck, list[Finding
             add("warn", readme[0], "names template contract v%d; these skills know v%d: update the plugin" % (
                 max(versions), current))
     # a readme page without its eyebrow, or the exemplar section's divider without the stamp, reads as a starter
-    # page: it would be duplicated into a deck and not caught at hand-back
+    # page: it would be duplicated into a deck and not caught at hand-back. The word opening a text block (a
+    # divider or readme heading) blocks; the word mid-text ("Insert exemplar case") only warns.
     for sno, kind in stamped.items():
-        m = UNSTAMPED_KIND_RE.search(texts[sno]) if kind == "starter" else None
+        if kind != "starter":
+            continue
+        heads = [m for _si, t in d.slide_texts(sno) for m in [UNSTAMPED_KIND_RE.match(t.lstrip())] if m]
+        m = heads[0] if heads else UNSTAMPED_KIND_RE.search(texts[sno])
         if m:
             want = eyebrow if m.group(1).lower() == "readme" else stamp
-            add("block", sno, "names %s pages but lacks '%s'" % (m.group(1).lower().rstrip("s"), want),
-                texts[sno].strip()[:120])
+            add("block" if heads else "warn", sno,
+                "names %s pages but lacks '%s'" % (m.group(1).lower().rstrip("s"), want), texts[sno].strip()[:120])
     if not any(k == "starter" for k in stamped.values()):
         add("block", None, "no starter page: every slide carries an exemplar or readme stamp")
 

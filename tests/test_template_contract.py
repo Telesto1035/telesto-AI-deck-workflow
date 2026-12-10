@@ -138,3 +138,12 @@ def test_registered_templates_meet_the_contract(entry, rules):
         pytest.skip("template not on this machine: %s" % path)
     _d, findings = qc_check.check_template_contract(path, rules)
     assert not _blocks(findings), [(f.slide, f.detail) for f in _blocks(findings)]
+
+
+def test_template_word_mid_text_on_a_starter_page_warns(tmp_path, rules):
+    """A starter page that only mentions the word ("Insert exemplar case") is not an unstamped divider or
+    readme heading: it warns and does not block the template."""
+    path = _template(tmp_path, [("Body", "Insert exemplar case and see the readme for colours"), EXEMPLAR, README])
+    _d, findings = qc_check.check_template_contract(path, rules)
+    assert not _blocks(findings), [(f.slide, f.detail) for f in _blocks(findings)]
+    assert any(f.slide == 1 and "lacks" in f.detail for f in findings if f.severity == "warn")

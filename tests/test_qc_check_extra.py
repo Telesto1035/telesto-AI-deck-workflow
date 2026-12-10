@@ -629,3 +629,25 @@ def test_grey_text_colour_recurring_on_client_paper_is_the_palette(tmp_path, rul
     assert not [f for f in findings if f.id == "gray-text"]
     _d, findings = qc_check.run_checks(_grey_eyebrow_deck(tmp_path, recur - 1), rules)
     assert len([f for f in findings if f.id == "gray-text"]) == recur - 1
+
+
+def test_grey_footnotes_do_not_exempt_grey_body_text(tmp_path, rules):
+    """Footnote homes sit outside the gray-text check, so their grey must not count toward the deck's palette:
+    grey footnotes recur on nearly every page and would otherwise hide the same grey in body text."""
+    from pptx.dml.color import RGBColor
+
+    prs = _blank_deck(4)
+    for i, s in enumerate(prs.slides):
+        _box(s, Inches(1), Inches(1), Inches(8), Inches(1), "Adoption rises with institution size in the sample.", 14)
+        fn = _box(s, Inches(1), Inches(6.8), Inches(8), Inches(0.4), "Source: internal survey, n=200.", 9)
+        fn.name = "Footnote"
+        for r in fn.text_frame.paragraphs[0].runs:
+            r.font.color.rgb = RGBColor(0x7F, 0x7F, 0x7F)
+    body = prs.slides[1].shapes[0].text_frame.add_paragraph().add_run()
+    body.text = "Detail line in grey that the check lists."
+    body.font.size = Pt(11)
+    body.font.color.rgb = RGBColor(0x7F, 0x7F, 0x7F)
+    out = tmp_path / "grey_footnotes.pptx"
+    prs.save(str(out))
+    _d, findings = qc_check.run_checks(out, rules)
+    assert [f.slide for f in findings if f.id == "gray-text"] == [2], [(f.slide, f.detail) for f in findings]
