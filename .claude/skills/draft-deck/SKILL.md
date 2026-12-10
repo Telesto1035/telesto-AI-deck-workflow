@@ -22,11 +22,11 @@ Every slide has three things at its core, and they are what this skill spends it
 
 1. **The title and message.** Is this the right claim for this room, given what the stakeholders need to hear and what Telesto can realistically recommend? The title is the takeaway; if it could move to another client's deck, it is not finished.
 2. **The exhibit.** The one chart, table or quote set that shows the data behind the claim, native and editable, sourced and denominated.
-3. **The recommendation.** What this changes or informs: the band that closes the page, in the recommendation register.
+3. **The close.** What this page asks the reader to take away or decide: a recommendation band on findings and proposal pages; a question panel or ask band on working-session and kickoff pages; a note line where the page is reference material. The deck type and the client brief set which. A page with none of these is unfinished.
 
 Everything else this skill knows about a finished page still applies (the edit patterns, the build rules, the paper), and callouts or highlights that carry data belong in the AI phase too: a highlighted bar, a delta called out beside a chart, a bolded number in a band. What waits for a human is the styling preference layer: decorative color, icons, badges, spacing polish. The order of effort matters because the consultant should be thinking like a partner about what the page says in the larger story, not like an executor placing elements; placing elements is the cheap part.
 
-**Confirm the storyline in text before building anything.** For a first draft, and whenever a comment or a new input changes the storyline (which pages exist, in what order, with which exhibit), write the page plan as text first: one line per page with the title, the exhibit it carries and the recommendation it closes on. Wait for the consultant's confirmation, then build. This holds even when a written brief is attached: the brief settles the takeaway and the storyline lines, and the page plan is still shown before the file exists. It saves time and tokens on both sides.
+**Confirm the storyline in text before building anything.** For a first draft, and whenever a comment or a new input changes the storyline (which pages exist, in what order, with which exhibit), write the page plan as text first: one line per page with the title, the exhibit it carries and the close it ends on. Wait for the consultant's confirmation, then build. This holds even when a written brief is attached: the brief settles the takeaway and the storyline lines, and the page plan is still shown before the file exists. It saves time and tokens on both sides.
 
 ## Inputs and routing
 
@@ -97,7 +97,7 @@ The shipped deck plus the last AI draft it came from. Diff title by title and pa
 
 Principles: `references/language-rules.md`; learned rules: `references/house-register.md`; client formatting and voice: the Deck style section of the client brief. These are drafting defaults: they shape a page that does not exist yet. On a page that exists, an item comes only through deck-qc, which reads each rule at its own strength. Rules 3 to 5 hold at every stage, because a breach there is a fault in the evidence and not in the style.
 
-1. **Action titles are full-sentence takeaways**, verb-led, specific, roughly 8–20 words. A reader who reads only the titles gets the whole argument (the "T" test).
+1. **Action titles are full-sentence takeaways**, verb-led, specific, roughly 8–20 words. A reader who reads only the titles gets the whole argument (the "T" test). On client paper, the title form in the client brief's Deck style section applies and this rule sets the fallback when the brief is silent. The T-test still holds: a reader of titles alone, plus the intro line where the client's form puts the message there, gets the whole argument.
 2. **No superlatives or vague intensifiers.** No "massive", "clear winner", "game-changing". If it matters, quantify it.
 3. **Never over-read a single data point.** One number supports "indicates" or "points to", not "proves" or "confirms". A subgroup finding stays a subgroup finding. Small-n cuts are labeled "directional only".
 4. **Never invent data.** No number, quote, or source appears unless the user supplied it or it is in the provided material. A missing number becomes `[PLACEHOLDER: source needed]`, never an estimate presented as fact. On proposals this extends to fees, durations, and value-at-stake inputs: `[PLACEHOLDER: builder input needed]`.
@@ -137,6 +137,7 @@ On a proposal, a source line naming the survey and its year is enough; the rest 
 
 - **Question-level citations use numbered superscripts.** Where a figure, quote set or exhibit draws on a survey question, a superscript ¹ ² ³ sits on the word, number, subtitle or column head it supports, and the footnote reads "1. Q21. How would you characterize the current state of AI adoption at your institution?" with the question wording verbatim, never paraphrased, then the survey name and n. Free-response quotes are cited the same way: the marker on the section subtitle, the footnote giving the question and that it was free response.
 - **"Source:" is for external material.** A website, a report, a different survey from the rest of the deck, a client dataset: "Source: Semrush API, US database, pulled 10 September 2026." A sister survey used beside the main one takes a numbered footnote that names it ("2. Q31. … 2026 Healthcare Intelligence Survey, n=200").
+- **Process and benchmarking pages take two line forms** in the footnote home, 10pt, named `Source` and `Note`. Source: "Source: [system or document set], accessed [month year]; [who computed it]." Note: a one-sentence caveat on how to read the page ("Dates are illustrative; actual timing depends on the level of lift"). A figure on a stat card or appendix table traces to a Source line on the same page.
 - Every marker has its footnote on the same page and every footnote has its marker; the gate checks both directions.
 
 ## Word budget
@@ -158,6 +159,7 @@ The core above holds the rules every mode needs. The rest is in `references/`, r
 - `transcripts.md`: the one-pass read, topic segmentation and the ask register, and what is never extracted from a recording. Not mode-gated: read the first time a meeting transcript appears, at Build or at Revise.
 - `voice-review.md`: the de-AI pass. Read at handoff of a Build or a full rewrite.
 - `build-rules.md`: native and editable build rules, density, versioning, rating columns, Telesto dark paper. Read at Build and when a Revise adds a page or element.
+- `template-contract.md`: what a Telesto AI-readable template carries (starter, exemplar and readme pages, their stamps, the readme's contract version), where templates live, and how a template and these skills stay in step. Read at Build when the attachment is a template, and when a consultant asks to make or update one.
 - `deck-types.md`: the eight deck types as the elements each usually carries, plus recurring page patterns. Read at Build, or when a Revise changes the storyline.
 
 ## Data handling

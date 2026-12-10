@@ -11,7 +11,7 @@ Read at the Build stage and whenever a Revise adds a page or a new element. Univ
 
 ## Build rules — native and human-editable, nothing hardcoded
 
-1. **Inherit, don't invent.** Duplicate slides from the attached shipped deck that match the target archetype, then replace text. This carries theme colors, fonts, footers, and page furniture natively. Build a slide from scratch only when no archetype in the attachment fits.
+1. **Inherit, don't invent.** Duplicate slides from the attached shipped deck that match the target archetype, then replace text. This carries theme colors, fonts, footers, and page furniture natively. Build a slide from scratch only when no archetype in the attachment fits. When the attachment is a Telesto AI-readable template (`template-contract.md`), duplicate its starter pages only. Exemplar pages are style reference and carry real or dummy client content; never duplicate them, and delete the exemplar and readme sections before the first hand-back.
 2. **Native elements only.** Text boxes, shape-built tables, native charts with editable data. Never render text or charts as images. Never use SmartArt or grouped decorative constructions the user can't easily pull apart.
 3. **Charts come from the data files.** Read the crosstab, survey export or workbook, compute the displayed figures from the unrounded base, and bind them into native charts. State metric and denominator in the chart subtitle. State trimming explicitly (no silent top-N). Changing data in an existing chart follows deck-qc `references/applying-fixes.md` (patch the cache, never `chart.replace_data()`).
 4. **No hardcoded styling.** Colors and fonts come from the deck theme (scheme colors), not pasted hex values, wherever the format allows. Telesto dark paper names the neutrals its theme lacks, below; those are the only hex exceptions. A human opening the file must be able to edit any element the ordinary way.
@@ -58,7 +58,7 @@ The 2.0 house paper is dark and built for screen. It is the default for Telesto-
 - Certain pages can be text-heavy (methodology, discussion), but never a wall of text for executive audiences.
 ## Footnotes
 
-The convention (numbered superscripts, question wording verbatim, "Source:" for external material) is in SKILL.md. Two construction points: replace survey piping tokens (such as $HQ14_text) with the piped value, following the shipped deck; end a survey footnote with the survey name and base ("; Competitive Intelligence survey, n=200").
+The convention (numbered superscripts, question wording verbatim, "Source:" for external material, Source and Note lines on process and benchmarking pages) is in SKILL.md. Two construction points: replace survey piping tokens (such as $HQ14_text) with the piped value, following the shipped deck; end a survey footnote with the survey name and base ("; Competitive Intelligence survey, n=200").
 ## Versioning
 
 - The version number _vN moves up only after a CEO or client revision, or when the storyline or page order changes. Everything else is an iteration of the same version: gate fixes, evaluator FIX items, resolved SUGGEST items, render fixes. Iterations are saved as _vN_1, _vN_2 and so on, never as a new N. When the consultant hands back an edited file, that edit is the new version and the AI iterations on it start again at _1. Never bump the version on your own; a build script that writes a new file writes the next iteration.

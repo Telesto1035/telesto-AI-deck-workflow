@@ -586,3 +586,68 @@ def test_body_page_without_footer_is_still_drift(tmp_path, rules):
     _deck_with_footer_layout([0, 6, 1, 6, 6]).save(str(out))
     _deck, findings = qc_check.run_checks(out, rules)
     assert [f for f in findings if f.id == "style-drift" and "footer missing on slides 3" in f.detail], findings
+
+
+def test_template_exemplar_and_readme_pages_block_at_handback(tmp_path, rules):
+    """A deck built from an AI-readable template must not ship its exemplar or readme pages: the exemplar stamp
+    and the readme eyebrow are placeholder text and block at hand-back, one line per page."""
+    prs = Presentation()
+    for line in ("EXEMPLAR · DUMMY DATA", "TEMPLATE README · NOT A DECK PAGE"):
+        slide = prs.slides.add_slide(prs.slide_layouts[6])
+        tb = slide.shapes.add_textbox(Inches(1), Inches(1), Inches(6), Inches(0.5))
+        tb.text_frame.text = line
+        for r in tb.text_frame.paragraphs[0].runs:
+            r.font.size = Pt(12)
+    out = tmp_path / "template_leftovers.pptx"
+    prs.save(str(out))
+    _deck, findings = qc_check.run_checks(out, rules, handback=True)
+    blocks = [f for f in findings if f.id == "placeholders" and f.severity == "block"]
+    assert sorted(f.slide for f in blocks) == [1, 2], [(f.slide, f.detail) for f in blocks]
+
+
+def _grey_eyebrow_deck(tmp_path, n_slides):
+    from pptx.dml.color import RGBColor
+    prs = Presentation()
+    for i in range(n_slides):
+        slide = prs.slides.add_slide(prs.slide_layouts[6])
+        tb = slide.shapes.add_textbox(Inches(1), Inches(1), Inches(6), Inches(0.5))
+        tb.name = "Eyebrow"
+        tb.text_frame.text = "PROJECT NAME · SECTION %d" % (i + 1)
+        for r in tb.text_frame.paragraphs[0].runs:
+            r.font.size = Pt(11)
+            r.font.color.rgb = RGBColor(0x7F, 0x7F, 0x7F)
+    out = tmp_path / ("grey_%d.pptx" % n_slides)
+    prs.save(str(out))
+    return out
+
+
+def test_grey_text_colour_recurring_on_client_paper_is_the_palette(tmp_path, rules):
+    """A grey eyebrow client paper repeats on palette_recurrence_slides or more slides is the deck's palette,
+    as the fill check already treats recurring fills; on fewer slides it is still reported."""
+    recur = int(rules["palette_recurrence_slides"])
+    _d, findings = qc_check.run_checks(_grey_eyebrow_deck(tmp_path, recur), rules)
+    assert not [f for f in findings if f.id == "gray-text"]
+    _d, findings = qc_check.run_checks(_grey_eyebrow_deck(tmp_path, recur - 1), rules)
+    assert len([f for f in findings if f.id == "gray-text"]) == recur - 1
+
+
+def test_grey_footnotes_do_not_exempt_grey_body_text(tmp_path, rules):
+    """Footnote homes sit outside the gray-text check, so their grey must not count toward the deck's palette:
+    grey footnotes recur on nearly every page and would otherwise hide the same grey in body text."""
+    from pptx.dml.color import RGBColor
+
+    prs = _blank_deck(4)
+    for i, s in enumerate(prs.slides):
+        _box(s, Inches(1), Inches(1), Inches(8), Inches(1), "Adoption rises with institution size in the sample.", 14)
+        fn = _box(s, Inches(1), Inches(6.8), Inches(8), Inches(0.4), "Source: internal survey, n=200.", 9)
+        fn.name = "Footnote"
+        for r in fn.text_frame.paragraphs[0].runs:
+            r.font.color.rgb = RGBColor(0x7F, 0x7F, 0x7F)
+    body = prs.slides[1].shapes[0].text_frame.add_paragraph().add_run()
+    body.text = "Detail line in grey that the check lists."
+    body.font.size = Pt(11)
+    body.font.color.rgb = RGBColor(0x7F, 0x7F, 0x7F)
+    out = tmp_path / "grey_footnotes.pptx"
+    prs.save(str(out))
+    _d, findings = qc_check.run_checks(out, rules)
+    assert [f.slide for f in findings if f.id == "gray-text"] == [2], [(f.slide, f.detail) for f in findings]
