@@ -23,7 +23,7 @@ FIXTURES = HERE / "fixtures"
 CLEAN = FIXTURES / "Telesto_Standard_v2_P3-P5.pptx"
 # the line a transcript carries when the session invoked draft-deck through the Skill tool
 SKILL_CALL = json.dumps({"type": "assistant", "message": {"content": [
-    {"type": "tool_use", "name": "Skill", "input": {"skill": "telesto-deck-workflow:draft-deck"}}]}})
+    {"type": "tool_use", "name": "Skill", "input": {"skill": "telesto-ai-deck-workflow:draft-deck"}}]}})
 
 
 @pytest.fixture
@@ -137,7 +137,7 @@ def test_session_without_the_workflow_is_not_gated(workdir):
 
 def test_slash_command_counts_as_the_workflow(workdir):
     _transcript(workdir, json.dumps({"type": "user", "message": {
-        "content": "<command-name>/telesto-deck-workflow:deck-qc</command-name>"}}))
+        "content": "<command-name>/telesto-ai-deck-workflow:deck-qc</command-name>"}}))
     make_broken.make_broken(CLEAN, workdir / "out.pptx")
     assert qc_gate_hook.run(payload(workdir), workdir, lambda s: None) == 2
 

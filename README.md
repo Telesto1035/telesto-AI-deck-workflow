@@ -2,7 +2,7 @@
 
 Telesto's agentic PPT workflow: the skills, the code gate, the hook and the evaluator that turn a prompt and files into a partner-ready deck. Start with the chart, `docs/telesto_deck_chain.png`: it is the visual readme of the chain and is updated whenever the workflow changes (edit the HTML beside it and re-render). The consultant's path: `docs/team-manual.md`. Why the chain is shaped this way: `docs/workflow-and-skills.md`.
 
-Install: `python scripts/build_plugin.py` builds `dist/telesto-deck-workflow.zip`, one plugin with skills, references, scripts, agent and hook, for Cowork and Claude Code alike. Bump `VERSION` when a change should reach the team.
+Install: `python scripts/build_plugin.py` builds `dist/telesto-ai-deck-workflow.zip`, one plugin with skills, references, scripts, agent and hook, for Cowork and Claude Code alike. Bump `VERSION` when a change should reach the team.
 
 Data governance: `GOVERNANCE.md` (data classes, what the skills may read, client statements, items for counsel).
 
