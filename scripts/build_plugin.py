@@ -2,7 +2,7 @@
 """build_plugin.py: assemble the Telesto deck workflow as one Claude plugin, for Claude Code and Cowork alike.
 
 Usage:
-    python scripts/build_plugin.py            # writes dist/telesto-deck-workflow/ and dist/telesto-deck-workflow.zip
+    python scripts/build_plugin.py            # writes dist/telesto-ai-deck-workflow/ and dist/telesto-ai-deck-workflow.zip
 
 The repo's .claude/ folder stays the development copy (tests and the Stop hook point at it). This script copies
 skills/, agents/ and the Stop hook into a plugin directory with a .claude-plugin/plugin.json manifest, so one
@@ -10,10 +10,10 @@ bundle carries every SKILL.md, reference file and script. Cowork's per-skill "sa
 only, which is how scripts and references went missing on the account side; the plugin is the fix.
 
 Install:
-    Claude Code (test):  claude --plugin-dir dist/telesto-deck-workflow
+    Claude Code (test):  claude --plugin-dir dist/telesto-ai-deck-workflow
     Claude Code (team):  add the repo as a plugin marketplace, or install the zip; skills appear as
-                         /telesto-deck-workflow:draft-deck and so on
-    Cowork:              upload dist/telesto-deck-workflow.zip as a plugin
+                         /telesto-ai-deck-workflow:draft-deck and so on
+    Cowork:              upload dist/telesto-ai-deck-workflow.zip as a plugin
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-NAME = "telesto-deck-workflow"
+NAME = "telesto-ai-deck-workflow"
 OUT = REPO / "dist" / NAME
 VERSION_FILE = REPO / "VERSION"
 
